@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_05_xgboost_default: XGBoost â€” default
+Generated: 2026-08-09T07:15:40.736545+00:00
+
+Description: Gradient-boosted trees, 200 estimators, learning_rate 0.1.
+Hyperparameters: {"n_estimators": 200, "learning_rate": 0.1}
+Features excluded from this run: none (full feature set used)
+
+Performance metrics:
+  - Accuracy:  0.7733
+  - Precision: 0.5172 (of predicted 'will leave', how many actually left)
+  - Recall:    0.2174 (of employees who actually left, how many we caught)
+  - F1 score:  0.3061
+  - ROC-AUC:   0.7322
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[217, 14], [54, 15]]
+
+Top features driving predictions in this run:
+  - OverTime_Yes: importance 0.0515
+  - Department_Sales: importance 0.0411
+  - JobSatisfaction: importance 0.0393
+  - MonthlyIncome: importance 0.0343
+  - EducationField_Life Sciences: importance 0.0342
+  - WorkLifeBalance: importance 0.0341
+  - JobRole_Laboratory Technician: importance 0.033
+  - EducationField_Medical: importance 0.032
+
+Notes / interpretation:
+Gradient boosting builds trees sequentially, each correcting the previous one's errors. Usually the strongest performer on structured/tabular data like this HR dataset, at the cost of being less directly interpretable than a single tree or linear model.

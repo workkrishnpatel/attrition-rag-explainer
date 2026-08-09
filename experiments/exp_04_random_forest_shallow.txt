@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_04_random_forest_shallow: Random Forest â€” max_depth=5 (regularized)
+Generated: 2026-08-09T07:15:40.139065+00:00
+
+Description: Same Random Forest but max_depth capped at 5 to reduce overfitting.
+Hyperparameters: {"n_estimators": 200, "max_depth": 5}
+Features excluded from this run: none (full feature set used)
+
+Performance metrics:
+  - Accuracy:  0.7733
+  - Precision: 0.6667 (of predicted 'will leave', how many actually left)
+  - Recall:    0.029 (of employees who actually left, how many we caught)
+  - F1 score:  0.0556
+  - ROC-AUC:   0.7791
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[230, 1], [67, 2]]
+
+Top features driving predictions in this run:
+  - MonthlyIncome: importance 0.202
+  - Age: importance 0.0871
+  - TotalWorkingYears: importance 0.0842
+  - OverTime_Yes: importance 0.0701
+  - JobSatisfaction: importance 0.0593
+  - YearsAtCompany: importance 0.0473
+  - WorkLifeBalance: importance 0.0391
+  - DistanceFromHome: importance 0.0353
+
+Notes / interpretation:
+Constraining tree depth trades some training-set fit for better generalization. Watch whether test performance actually improves or just accuracy stays flat while recall on the minority ('Yes') class changes â€” that's the real signal for an imbalanced target like this one.

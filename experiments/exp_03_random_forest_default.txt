@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_03_random_forest_default: Random Forest â€” default depth
+Generated: 2026-08-09T07:15:39.747503+00:00
+
+Description: RandomForestClassifier with 200 trees, unrestricted depth, full feature set.
+Hyperparameters: {"n_estimators": 200, "max_depth": null}
+Features excluded from this run: none (full feature set used)
+
+Performance metrics:
+  - Accuracy:  0.7733
+  - Precision: 0.5714 (of predicted 'will leave', how many actually left)
+  - Recall:    0.058 (of employees who actually left, how many we caught)
+  - F1 score:  0.1053
+  - ROC-AUC:   0.7498
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[228, 3], [65, 4]]
+
+Top features driving predictions in this run:
+  - MonthlyIncome: importance 0.111
+  - Age: importance 0.0724
+  - TotalWorkingYears: importance 0.0715
+  - PercentSalaryHike: importance 0.0552
+  - DistanceFromHome: importance 0.0546
+  - YearsAtCompany: importance 0.0492
+  - NumCompaniesWorked: importance 0.0415
+  - JobSatisfaction: importance 0.0412
+
+Notes / interpretation:
+Random Forest can capture non-linear interactions (e.g. 'low income AND overtime AND far from home' compounding risk) that Logistic Regression cannot. Expected to improve over the linear baseline, especially recall.

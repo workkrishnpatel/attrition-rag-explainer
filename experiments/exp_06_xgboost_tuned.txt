@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_06_xgboost_tuned: XGBoost â€” lower learning rate, more trees
+Generated: 2026-08-09T07:15:41.672822+00:00
+
+Description: Same model family, learning_rate lowered to 0.03 and estimators raised to 400.
+Hyperparameters: {"n_estimators": 400, "learning_rate": 0.03, "max_depth": 4}
+Features excluded from this run: none (full feature set used)
+
+Performance metrics:
+  - Accuracy:  0.79
+  - Precision: 0.6071 (of predicted 'will leave', how many actually left)
+  - Recall:    0.2464 (of employees who actually left, how many we caught)
+  - F1 score:  0.3505
+  - ROC-AUC:   0.7416
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[220, 11], [52, 17]]
+
+Top features driving predictions in this run:
+  - OverTime_Yes: importance 0.0558
+  - JobSatisfaction: importance 0.0417
+  - MonthlyIncome: importance 0.0377
+  - Gender_Male: importance 0.0359
+  - Department_Sales: importance 0.0339
+  - Education: importance 0.033
+  - WorkLifeBalance: importance 0.0325
+  - JobRole_Laboratory Technician: importance 0.0313
+
+Notes / interpretation:
+Lower learning rate + more trees is a classic boosting tradeoff: slower, more gradual fitting that often generalizes better than a high learning rate with fewer trees. Compare ROC-AUC against exp_05 to see if the tradeoff paid off on this dataset.

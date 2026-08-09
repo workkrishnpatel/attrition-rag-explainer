@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_01_logreg_baseline: Logistic Regression â€” baseline
+Generated: 2026-08-09T07:15:39.188807+00:00
+
+Description: Baseline linear model using the full feature set, no exclusions.
+Hyperparameters: {"max_iter": 1000}
+Features excluded from this run: none (full feature set used)
+
+Performance metrics:
+  - Accuracy:  0.7933
+  - Precision: 0.6667 (of predicted 'will leave', how many actually left)
+  - Recall:    0.2029 (of employees who actually left, how many we caught)
+  - F1 score:  0.3111
+  - ROC-AUC:   0.808
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[224, 7], [55, 14]]
+
+Top features driving predictions in this run:
+  - MonthlyIncome: importance 0.6235
+  - OverTime_Yes: importance 0.4643
+  - JobSatisfaction: importance 0.4175
+  - WorkLifeBalance: importance 0.321
+  - Age: importance 0.2793
+  - EnvironmentSatisfaction: importance 0.2326
+  - Education: importance 0.2169
+  - TotalWorkingYears: importance 0.2128
+
+Notes / interpretation:
+This is the reference run every other experiment is compared against. Logistic Regression is fast and interpretable but assumes linear relationships between features and attrition risk.

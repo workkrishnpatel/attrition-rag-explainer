@@ -1,0 +1,27 @@
+EXPERIMENT REPORT â€” exp_02_logreg_no_overtime: Logistic Regression â€” OverTime feature removed
+Generated: 2026-08-09T07:15:39.235753+00:00
+
+Description: Same as baseline but the OverTime_Yes feature was dropped to test its impact.
+Hyperparameters: {"max_iter": 1000}
+Features excluded from this run: OverTime
+
+Performance metrics:
+  - Accuracy:  0.78
+  - Precision: 0.6 (of predicted 'will leave', how many actually left)
+  - Recall:    0.1304 (of employees who actually left, how many we caught)
+  - F1 score:  0.2143
+  - ROC-AUC:   0.7415
+  - Confusion matrix [[TN, FP], [FN, TP]]: [[225, 6], [60, 9]]
+
+Top features driving predictions in this run:
+  - MonthlyIncome: importance 0.633
+  - JobSatisfaction: importance 0.421
+  - WorkLifeBalance: importance 0.2896
+  - Age: importance 0.2592
+  - TotalWorkingYears: importance 0.2417
+  - Education: importance 0.2286
+  - EnvironmentSatisfaction: importance 0.2164
+  - BusinessTravel_Travel_Frequently: importance 0.1938
+
+Notes / interpretation:
+OverTime is one of the strongest single predictors of attrition in this dataset (employees working overtime leave far more often). Removing it should measurably hurt recall, since the model loses its clearest signal for the 'will leave' class.

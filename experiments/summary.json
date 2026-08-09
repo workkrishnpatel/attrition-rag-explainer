@@ -1,0 +1,344 @@
+[
+  {
+    "run_id": "exp_01_logreg_baseline",
+    "name": "Logistic Regression \u00e2\u20ac\u201d baseline",
+    "description": "Baseline linear model using the full feature set, no exclusions.",
+    "metrics": {
+      "accuracy": 0.7933,
+      "precision": 0.6667,
+      "recall": 0.2029,
+      "f1": 0.3111,
+      "roc_auc": 0.808,
+      "confusion_matrix": [
+        [
+          224,
+          7
+        ],
+        [
+          55,
+          14
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "MonthlyIncome",
+        0.6235
+      ],
+      [
+        "OverTime_Yes",
+        0.4643
+      ],
+      [
+        "JobSatisfaction",
+        0.4175
+      ],
+      [
+        "WorkLifeBalance",
+        0.321
+      ],
+      [
+        "Age",
+        0.2793
+      ],
+      [
+        "EnvironmentSatisfaction",
+        0.2326
+      ],
+      [
+        "Education",
+        0.2169
+      ],
+      [
+        "TotalWorkingYears",
+        0.2128
+      ]
+    ],
+    "report_path": "experiments\\exp_01_logreg_baseline.txt"
+  },
+  {
+    "run_id": "exp_02_logreg_no_overtime",
+    "name": "Logistic Regression \u00e2\u20ac\u201d OverTime feature removed",
+    "description": "Same as baseline but the OverTime_Yes feature was dropped to test its impact.",
+    "metrics": {
+      "accuracy": 0.78,
+      "precision": 0.6,
+      "recall": 0.1304,
+      "f1": 0.2143,
+      "roc_auc": 0.7415,
+      "confusion_matrix": [
+        [
+          225,
+          6
+        ],
+        [
+          60,
+          9
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "MonthlyIncome",
+        0.633
+      ],
+      [
+        "JobSatisfaction",
+        0.421
+      ],
+      [
+        "WorkLifeBalance",
+        0.2896
+      ],
+      [
+        "Age",
+        0.2592
+      ],
+      [
+        "TotalWorkingYears",
+        0.2417
+      ],
+      [
+        "Education",
+        0.2286
+      ],
+      [
+        "EnvironmentSatisfaction",
+        0.2164
+      ],
+      [
+        "BusinessTravel_Travel_Frequently",
+        0.1938
+      ]
+    ],
+    "report_path": "experiments\\exp_02_logreg_no_overtime.txt"
+  },
+  {
+    "run_id": "exp_03_random_forest_default",
+    "name": "Random Forest \u00e2\u20ac\u201d default depth",
+    "description": "RandomForestClassifier with 200 trees, unrestricted depth, full feature set.",
+    "metrics": {
+      "accuracy": 0.7733,
+      "precision": 0.5714,
+      "recall": 0.058,
+      "f1": 0.1053,
+      "roc_auc": 0.7498,
+      "confusion_matrix": [
+        [
+          228,
+          3
+        ],
+        [
+          65,
+          4
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "MonthlyIncome",
+        0.111
+      ],
+      [
+        "Age",
+        0.0724
+      ],
+      [
+        "TotalWorkingYears",
+        0.0715
+      ],
+      [
+        "PercentSalaryHike",
+        0.0552
+      ],
+      [
+        "DistanceFromHome",
+        0.0546
+      ],
+      [
+        "YearsAtCompany",
+        0.0492
+      ],
+      [
+        "NumCompaniesWorked",
+        0.0415
+      ],
+      [
+        "JobSatisfaction",
+        0.0412
+      ]
+    ],
+    "report_path": "experiments\\exp_03_random_forest_default.txt"
+  },
+  {
+    "run_id": "exp_04_random_forest_shallow",
+    "name": "Random Forest \u00e2\u20ac\u201d max_depth=5 (regularized)",
+    "description": "Same Random Forest but max_depth capped at 5 to reduce overfitting.",
+    "metrics": {
+      "accuracy": 0.7733,
+      "precision": 0.6667,
+      "recall": 0.029,
+      "f1": 0.0556,
+      "roc_auc": 0.7791,
+      "confusion_matrix": [
+        [
+          230,
+          1
+        ],
+        [
+          67,
+          2
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "MonthlyIncome",
+        0.202
+      ],
+      [
+        "Age",
+        0.0871
+      ],
+      [
+        "TotalWorkingYears",
+        0.0842
+      ],
+      [
+        "OverTime_Yes",
+        0.0701
+      ],
+      [
+        "JobSatisfaction",
+        0.0593
+      ],
+      [
+        "YearsAtCompany",
+        0.0473
+      ],
+      [
+        "WorkLifeBalance",
+        0.0391
+      ],
+      [
+        "DistanceFromHome",
+        0.0353
+      ]
+    ],
+    "report_path": "experiments\\exp_04_random_forest_shallow.txt"
+  },
+  {
+    "run_id": "exp_05_xgboost_default",
+    "name": "XGBoost \u00e2\u20ac\u201d default",
+    "description": "Gradient-boosted trees, 200 estimators, learning_rate 0.1.",
+    "metrics": {
+      "accuracy": 0.7733,
+      "precision": 0.5172,
+      "recall": 0.2174,
+      "f1": 0.3061,
+      "roc_auc": 0.7322,
+      "confusion_matrix": [
+        [
+          217,
+          14
+        ],
+        [
+          54,
+          15
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "OverTime_Yes",
+        0.0515
+      ],
+      [
+        "Department_Sales",
+        0.0411
+      ],
+      [
+        "JobSatisfaction",
+        0.0393
+      ],
+      [
+        "MonthlyIncome",
+        0.0343
+      ],
+      [
+        "EducationField_Life Sciences",
+        0.0342
+      ],
+      [
+        "WorkLifeBalance",
+        0.0341
+      ],
+      [
+        "JobRole_Laboratory Technician",
+        0.033
+      ],
+      [
+        "EducationField_Medical",
+        0.032
+      ]
+    ],
+    "report_path": "experiments\\exp_05_xgboost_default.txt"
+  },
+  {
+    "run_id": "exp_06_xgboost_tuned",
+    "name": "XGBoost \u00e2\u20ac\u201d lower learning rate, more trees",
+    "description": "Same model family, learning_rate lowered to 0.03 and estimators raised to 400.",
+    "metrics": {
+      "accuracy": 0.79,
+      "precision": 0.6071,
+      "recall": 0.2464,
+      "f1": 0.3505,
+      "roc_auc": 0.7416,
+      "confusion_matrix": [
+        [
+          220,
+          11
+        ],
+        [
+          52,
+          17
+        ]
+      ]
+    },
+    "top_features": [
+      [
+        "OverTime_Yes",
+        0.0558
+      ],
+      [
+        "JobSatisfaction",
+        0.0417
+      ],
+      [
+        "MonthlyIncome",
+        0.0377
+      ],
+      [
+        "Gender_Male",
+        0.0359
+      ],
+      [
+        "Department_Sales",
+        0.0339
+      ],
+      [
+        "Education",
+        0.033
+      ],
+      [
+        "WorkLifeBalance",
+        0.0325
+      ],
+      [
+        "JobRole_Laboratory Technician",
+        0.0313
+      ]
+    ],
+    "report_path": "experiments\\exp_06_xgboost_tuned.txt"
+  }
+]
